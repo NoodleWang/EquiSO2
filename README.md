@@ -20,6 +20,10 @@ The accompanying [study data archive](docs/DATA_AVAILABILITY.md) supplies the
 actual split indices, figure and result-table data, complete per-reaction search
 outcomes and the trained HORM EquiSO2 inference checkpoint, with its model
 configuration, normalization statistics and provenance.
+The separate [derivative-audit archive](docs/DATA_AVAILABILITY.md#follow-up-derivative-consistency-audit)
+adds fixed-cohort derivative checks, eight inference checkpoints, small input/probe
+sets and replay code for Supplementary Note 7. Its finite-step convergence results
+are local consistency diagnostics, not a reevaluation of full-dataset accuracy.
 
 Not included: original third-party datasets, full training campaigns, cluster
 submission scripts, manuscript files, Gaussian/ORCA interfaces or TS-search

@@ -1,6 +1,6 @@
 # Study data and checkpoint access
 
-The versioned data file is
+The original versioned data file is
 [equiso2_study_data_20261201_v1.zip](../data/equiso2_study_data_20261201_v1.zip).
 Select **Download raw file** on its GitHub page. The same ZIP is prepared as a
 separate Supporting Information file for the manuscript, in addition to the
@@ -58,4 +58,36 @@ files being supplied on reasonable request.
 HORM training and validation are component-disjoint from each other, but the
 960-search benchmark is not component-disjoint from those splits. LEFTNet's
 guarded FP64 validation variant differs from its search implementation. The
-unresolved exploratory EFH diagnostic and the AlphaNet NMS outlier are retained.
+historical exploratory EFH records and the AlphaNet NMS outlier are retained.
+
+## Follow-up derivative-consistency audit
+
+The separate [equiso2_derivative_audit_20261201_v1.zip](../data/equiso2_derivative_audit_20261201_v1.zip)
+supplies the source data for Supplementary Note 7, Table 7 and Figure 4.
+It supplements the original archive without overwriting it. Unzip this file
+separately, read `README.txt`, and run `python verify.py`; all 305 file checksums,
+five exact historical replays and the complete batch/probe coverage are checked.
+
+The audit covers five saved checkpoints of one EFH trajectory and three reported
+paper checkpoints, using 16 fixed validation structures per checkpoint and four
+fixed probes per structure (32 distinct input structures across two datasets).
+It includes eight inference-only model exports with original normalizers, the
+small input subsets and probes, all derivative products, explicit Hessians,
+step/precision sweeps, plotting code and a public-model replay script. Model
+source hashes and original/exported checkpoint hashes are recorded. The input
+subsets retain their original providers' terms and attribution.
+
+For terminal EFH, the FP64 normalized squared FD/AD discrepancy falls from
+1.8785 at a step of 1e-3 Angstrom to 2.13e-9 at 1e-6 Angstrom. Across the eight
+checkpoints, FP64 force-VJP and explicit energy-Hessian products agree within
+9.3e-11 in the reported maximum per-structure relative norm. These checks
+identify substantial finite-step truncation in the late-EFH monitor, with
+additional FP32 numerical sensitivity. They supersede the earlier unresolved
+description for the checked checkpoints and cohorts, while retaining the
+historical numerical results. They do not establish full-validation accuracy,
+equivalence of finite-step and exact-Hessian training, or an explanation of
+every EFH run. The unsaved epoch-743 checkpoint was not reconstructed.
+
+No training was repeated and no paper checkpoint, five-seed result or search
+outcome was changed. The portable replay was checked independently on CPU;
+the archived full audit used one V100 GPU with both FP32 and FP64 evaluations.
