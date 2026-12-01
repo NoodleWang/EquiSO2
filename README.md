@@ -16,9 +16,14 @@ Included:
 - Energy/force/full-Hessian inference and one-step synthetic training examples.
 - CPU tests for symmetry, derivatives, normalization and gradient protection.
 
-Not included: pretrained weights, datasets, full training campaigns, cluster
+The accompanying [study data archive](docs/DATA_AVAILABILITY.md) supplies the
+actual split indices, figure and result-table data, complete per-reaction search
+outcomes and the trained HORM EquiSO2 inference checkpoint, with its model
+configuration, normalization statistics and provenance.
+
+Not included: original third-party datasets, full training campaigns, cluster
 submission scripts, manuscript files, Gaussian/ORCA interfaces or TS-search
-infrastructure. The examples use **random weights and synthetic inputs** and
+infrastructure. The examples below use **random weights and synthetic inputs** and
 must not be interpreted as chemically meaningful predictions or reproduction
 of the reported reaction-search success rates.
 
@@ -63,8 +68,8 @@ molecule sizes.
 With the training conventions used in the study, coordinates are in angstrom,
 energy is atomization energy in eV, force is in eV/angstrom and Hessian entries
 are in eV/angstrom². Units are not converted automatically. Energy reference
-conventions, normalization scales and architecture settings must accompany any
-future checkpoint release. An embedding table supporting atomic numbers up to
+conventions, normalization scales and architecture settings accompany the
+[HORM checkpoint export](docs/DATA_AVAILABILITY.md). An embedding table supporting atomic numbers up to
 100 does not imply training coverage or accuracy for all elements.
 
 The public factory selects the conservative paper configuration. Legacy
@@ -145,6 +150,8 @@ src/equiso2/api.py                explicit model factory and derivative helper
 src/equiso2/controller.py         convenience gradient-coordination interface
 examples/                        executable synthetic examples
 tests/                           self-contained tests
+data/                            versioned manuscript study-data ZIP
+docs/DATA_AVAILABILITY.md         access, archive contents and loading instructions
 ```
 
 References to internal design notes in legacy docstrings are historical
